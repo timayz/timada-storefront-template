@@ -1,0 +1,35 @@
+[package]
+name = "storefront"
+version = "0.2.0"
+edition = "2024"
+authors = ["timada team"]
+license = "MIT OR Apache-2.0"
+publish = false
+description = "A shop on timada-storefront with no brand and no colours: the structure to start your own from"
+
+[[bin]]
+name = "storefront"
+path = "src/main.rs"
+
+[dependencies]
+timada-storefront = { git = "https://github.com/timayz/timada", tag = "v0.2.0" }
+topcoat = { version = "=0.12.1", features = ["anyhow", "multipart", "l10n-fluent", "sse"] }
+tokio = { version = "1.52", features = ["rt-multi-thread", "macros", "signal", "fs"] }
+futures-util = "0.3"
+anyhow = "1.0"
+clap = { version = "4.6", features = ["derive", "env"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_urlencoded = "0.7.1"
+
+[dev-dependencies]
+reqwest = { version = "0.12", default-features = false, features = ["cookies"] }
+rust_iso3166 = "=0.2.0"
+
+[profile.release]
+codegen-units = 1
+panic = "abort"
+lto = true
+strip = true
